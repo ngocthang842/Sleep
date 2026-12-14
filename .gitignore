@@ -1,0 +1,8 @@
+.venv/
+venv311/
+__pycache__/
+.idea/
+snapshots/
+smart_light/
+docs/
+*.docx
