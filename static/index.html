@@ -66,6 +66,7 @@ h2{font-size:14px;margin:0 0 8px}
   <nav>
     <button id="t1" class="on" onclick="tab(1)">🏠 Chung</button>
     <button id="t2" onclick="tab(2)">📊 Dashboard</button>
+    <button id="t3" onclick="tab(3)">👁️ Phân tích mắt</button>
     <label><input type="checkbox" id="snd" checked onchange="toggleSound()"> 🔊 Còi báo động</label>
   </nav>
 
@@ -97,6 +98,18 @@ h2{font-size:14px;margin:0 0 8px}
       <div class="card"><h2>Tất cả ảnh chụp khi ngủ gật</h2><div class="snaps wide" id="snapsAll"></div></div>
       <div class="card"><h2>Toàn bộ nhật ký</h2><ul class="log" id="logAll" style="max-height:50vh"></ul></div>
     </div>
+
+    <div id="v3" class="hide">
+      <div class="card">
+        <h2>6 điểm mốc mắt &amp; chỉ số EAR</h2>
+        <img src="/video_ear" alt="eye landmarks" style="width:100%;aspect-ratio:4/3;max-height:58vh;object-fit:contain;background:#222;border-radius:8px;display:block">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px">
+          <div class="stat"><b id="eL">0</b><span>EAR Mắt trái (L)</span></div>
+          <div class="stat"><b id="eR">0</b><span>EAR Mắt phải (R)</span></div>
+          <div class="stat"><b id="eAvg">0</b><span>EAR Trung bình (Ngưỡng 0.21)</span></div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <aside>
@@ -112,7 +125,7 @@ h2{font-size:14px;margin:0 0 8px}
 <script>
 const $ = id => document.getElementById(id);
 function tab(n){
-  [1,2].forEach(i => { $("v"+i).classList.toggle("hide", i!==n); $("t"+i).classList.toggle("on", i===n); });
+  [1,2,3].forEach(i => { $("v"+i).classList.toggle("hide", i!==n); $("t"+i).classList.toggle("on", i===n); });
 }
 
 /* ---------- Còi báo động (Web Audio) ---------- */
@@ -164,6 +177,7 @@ async function poll(){
 
     $("cnt").textContent = s.sleep_count; $("dCount").textContent = s.sleep_count;
     $("dTime").textContent = s.uptime + "s"; $("dEar").textContent = s.ear;
+    $("eL").textContent = s.ear_l; $("eR").textContent = s.ear_r; $("eAvg").textContent = s.ear;
     $("log").innerHTML = s.events.slice(0,8).map(li).join("") || '<li class="empty">Chưa có</li>';
     $("logAll").innerHTML = s.events.map(li).join("") || '<li class="empty">Chưa có</li>';
 
